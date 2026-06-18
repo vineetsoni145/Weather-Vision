@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Vision — Know Your Sky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <main class="welcome-container">
+        <div class="hero-card">
+            <div class="logo-row">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+                <span class="logo-text">Weather Vision</span>
+            </div>
+            <div class="weather-preview">
+                <div class="preview-icon">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div class="preview-info">
+                    <span class="preview-temp">24°</span>
+                    <span class="preview-condition">Clear Sky</span>
+                    <span class="preview-location"><i class="fa-solid fa-location-dot"></i> Ahmedabad, India</span>
+                </div>
+                <div class="preview-badges">
+                    <div class="badge"><i class="fa-solid fa-droplet"></i> 62%</div>
+                    <div class="badge"><i class="fa-solid fa-wind"></i> 14 km/h</div>
+                    <div class="badge"><i class="fa-solid fa-eye"></i> 10 km</div>
+                </div>
+            </div>
+            <div class="welcome-content">
+                <h1 class="headline">Your Sky, <span class="accent">Decoded.</span></h1>
+                <p class="subtext">
+                    Real-time forecasts, 7-day outlooks, and detailed weather insights — all in one beautifully designed dashboard.
+                </p>
+                <div class="feature-row">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Live Data</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>7-Day Forecast</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Any City</span>
+                    </div>
+                </div>
+                <a href="{{ url_for('weather') }}" class="cta-button">
+                    Get Started
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <p class="powered-by">Powered by <strong>Open-Meteo API</strong> — Free &amp; Open Source</p>
+        </div>
+    </main>
+</body>
+</html>

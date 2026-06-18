@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Vision</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <h2>Weather Vision</h2>
+        </div>
+        <form action="/weather" method="GET">
+            <input type="text" name="city" placeholder="Search any city..." required>
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+    </nav>
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+    <div class="dashboard">
+        <div class="left-panel">
+            <div class="hero">
+                <div class="weather-icon">
+                    <div class="sun">
+                        <div class="core"></div>
+                        <span class="ray r1"></span>
+                        <span class="ray r2"></span>
+                        <span class="ray r3"></span>
+                        <span class="ray r4"></span>
+                        <span class="ray r5"></span>
+                        <span class="ray r6"></span>
+                        <span class="ray r7"></span>
+                        <span class="ray r8"></span>
+                    </div>
+                </div>
+                
+                <h1>{{ weather.temperature }}°C</h1>
+                <h2>{{ weather.city }}</h2>
+                <p>{{ weather.country }}</p>
+                <span>Feels Like {{ weather.feels_like }}°C</span>
+            </div>
+
+            <div class="hourly">
+                <h3>Today's Forecast</h3>
+                <div class="hourly-list">
+
+                    {% for i in range(6) %}
+
+                    <div class="hour-card">
+                        <p>{{ weather.hourly_time[i][11:16] }}</p>
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <h4>{{ weather.hourly_temp[i] }}°</h4>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <h3>Weather Highlights</h3>
+            <div class="cards">
+
+                <div class="card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <p>Humidity</p>
+                    <h4>{{ weather.humidity }}%</h4>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-wind"></i>
+                    <p>Wind</p>
+                    <h4>{{ weather.wind }} km/h</h4>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <p>Pressure</p>
+                    <h4>{{ weather.pressure }} hPa</h4>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <p>Feels Like</p>
+                    <h4>{{ weather.feels_like }}°C</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="weekly">
+        <h3>7-Day Forecast</h3>
+        <div class="week-list">
+            {% for i in range(7) %}
+            <div class="week-card">
+                <p>{{ weather.days[i] }}</p>
+                <i class="fa-solid fa-cloud-sun"></i>
+                <h4>{{ weather.daily_max[i] }}° / {{ weather.daily_min[i] }}°</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
